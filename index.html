@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a36">
+  <meta name="description" content="Together Live — camere live, conversații și comunitate.">
+  <title>Together Live</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><span class="brand-mark">●</span> TOGETHER <b>LIVE</b></div><div id="header-user" class="muted"></div></header>
+  <main>
+    <section id="auth-view" class="auth-wrap">
+      <div class="hero"><p class="eyebrow">LIVE • CHAT • CONNECT</p><h1>Conectează-te cu<br><span>lumea întreagă.</span></h1><p>Camere live, conversații și comunitate — într-un singur loc.</p></div>
+      <div class="auth-card">
+        <div class="tabs"><button type="button" class="tab active" data-tab="login">Autentificare</button><button type="button" class="tab" data-tab="register">Cont nou</button></div>
+        <form id="login-form"><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Parolă<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Intră în cont</button></form>
+        <form id="register-form" class="hidden"><label>Nume<input name="name" maxlength="50" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Parolă (minimum 8 caractere)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>Țara<input name="country" placeholder="Ex.: România" required maxlength="60" autocomplete="country-name"></label><button class="primary" type="submit">Creează cont gratuit</button></form>
+        <p id="auth-error" class="error" role="alert"></p><small>Prin continuare accepți regulile comunității. Nu folosi parole reutilizate.</small>
+      </div>
+    </section>
+    <section id="app-view" class="app-layout hidden">
+      <aside class="sidebar"><div class="side-title">MENIU</div><button type="button" class="side-link active" data-panel="rooms">◉ Camere live</button><button type="button" class="side-link" data-panel="profile">♙ Profilul meu</button><button type="button" class="side-link admin-only hidden" data-panel="admin">⚙ Administrare</button><div class="side-bottom"><button type="button" id="logout" class="side-link">↪ Deconectare</button></div></aside>
+      <div class="content">
+        <section id="rooms-panel"><div class="section-head"><div><p class="eyebrow">COMUNITATEA TA</p><h2>Camere live</h2><p class="muted">Alege o cameră și intră în conversație.</p></div><button type="button" id="refresh-rooms" class="secondary">Reîncarcă</button></div><div id="room-list" class="room-list"></div>
+          <div id="live-area" class="live-area hidden"><div class="live-head"><div><span class="live-dot"></span> <b id="current-room-name">Cameră live</b><div class="muted small" id="live-status">Ești în cameră</div></div><button type="button" id="leave-room" class="secondary">Ieși din cameră</button></div><div class="video-grid"><div class="video-box"><video id="local-video" autoplay muted playsinline></video><span>Tu</span></div><div id="remote-videos" class="remote-videos"></div></div><div class="controls"><button type="button" id="camera-btn" class="secondary">Pornește camera</button><button type="button" id="mic-btn" class="secondary">Pornește microfonul</button></div><div class="chat"><div class="chat-title">Chatul camerei</div><div id="chat-messages" class="messages" aria-live="polite"></div><form id="chat-form" class="chat-form"><input name="message" placeholder="Scrie un mesaj…" maxlength="1000" autocomplete="off" required><button class="primary" type="submit">Trimite</button></form></div></div>
+        </section>
+        <section id="profile-panel" class="hidden"><p class="eyebrow">CONTUL TĂU</p><h2>Profilul meu</h2><div id="profile-card" class="panel-card"></div></section>
+        <section id="admin-panel" class="hidden"><p class="eyebrow">CONTROL TOTAL</p><h2>Administrare</h2><div class="admin-grid"><div class="panel-card"><h3>Membri</h3><div id="admin-users"></div></div><div class="panel-card"><h3>Blocare țări</h3><form id="country-form" class="inline-form"><input name="country" placeholder="Numele țării" required maxlength="60"><button class="primary" type="submit">Blochează</button></form><div id="blocked-countries"></div></div><div class="panel-card"><h3>Creează cameră</h3><form id="room-form"><label>Numele camerei<input name="name" required maxlength="60"></label><label>Descriere<input name="description" maxlength="200"></label><button class="primary" type="submit">Creează camera</button></form></div></div></section>
+      </div>
+    </section>
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </main>
+  <footer>TOGETHER LIVE <span>•</span> Comunitate gratuită</footer>
+</body>
+</html>
